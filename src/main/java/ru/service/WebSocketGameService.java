@@ -70,7 +70,7 @@ public class WebSocketGameService {
         }
     }
 
-    // Регистрация обработчика фоновых событий (вызывать один раз при старте игры)
+    // Регистрация обработчика фоновых событий (запускаем при старте игры)
     public void onSessionEvent(SessionEventHandler handler) {
         this.sessionEventHandler = handler;
     }
@@ -104,7 +104,7 @@ public class WebSocketGameService {
         }
     }
 
-    // Подписка на события сессии (вызывать ОДИН раз после поиска игры)
+    // Подписка на события сессии (вызывать после поиска игры)
     public void subscribeToSession(Long sessionId) throws InterruptedException {
         if (!subscribedSessionIds.add(sessionId)) {
             log.debug("Уже подписаны на сессию {}", sessionId);
@@ -245,7 +245,8 @@ public class WebSocketGameService {
         PendingRequest pending = new PendingRequest(
                 SessionMessageType.HIT,
                 SessionMessageType.MISS,
-                SessionMessageType.ERROR
+                SessionMessageType.ERROR,
+                SessionMessageType.GAME_WON
         );
         pendingRequests.put(requestId, pending);
 

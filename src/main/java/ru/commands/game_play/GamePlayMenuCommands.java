@@ -139,6 +139,10 @@ public class GamePlayMenuCommands implements Command {
                         (msg.getUserId().equals(currentUserId) ? "ВЫ ПОБЕДИЛИ!" : "Вы проиграли..."));
                 showUpdatedMap(msg);
                 gameActive = false;
+
+                if(webSocketGameService.isConnected()) {
+                    webSocketGameService.disconnect();
+                }
             }
             case ERROR ->
                     System.out.println("\n❌ Ошибка сервера: " + msg.getErrorMessage());
@@ -215,7 +219,12 @@ public class GamePlayMenuCommands implements Command {
             case GAME_WON -> {
                 System.out.println("🏆 ПОБЕДА! Вы уничтожили все корабли соперника!");
                 gameActive = false;
+
                 showUpdatedMap(response);
+
+                if(webSocketGameService.isConnected()) {
+                    webSocketGameService.disconnect();
+                }
             }
             case ERROR ->
                     System.out.println("❌ Ошибка: " + response.getErrorMessage());
